@@ -7,12 +7,10 @@
     let
       inherit (final.stdenv.hostPlatform) system;
 
-      dune = inputs.dune.packages.${system}.dune.overrideAttrs (old: {
-        # Since https://github.com/ocaml/dune/pull/14074 eval of dune is
-        # extremely slow (~1 order of magnitude by now), and escapes the cache.
-        # We don’t need their source filter here, just build from the full repo.
+      dune = prev.dune.overrideAttrs (old: {
         src = inputs.dune.outPath;
-        patches = (old.patches or [ ]) ++ [ ../dune-checksum-sha256.patch ];
+        version = "3.25.0";
+        patches = (old.patches or [ ]) ++ [ ../dune-treat-empty-patch-as-no-op.patch ];
       });
 
       inherit (inputs.nixpkgs.legacyPackages.${system}) ocamlformat ocamlPackages;
