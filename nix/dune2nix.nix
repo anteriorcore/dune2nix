@@ -605,9 +605,14 @@
 
                 ${
                   if finalAttrs.duneSeparateDeps then
+                    # Copy over to a tempdir to avoid accidentally linking
+                    # duneDeps in the final closure.  It’s hard to reproduce,
+                    # and we’re not even sure why it happens at all, but “this
+                    # fixes it” :s
                     ''
-                      pkgs="${finalAttrs.passthru.duneDeps}/_build/_private/default/.pkg"
+                      pkgs="$(mktemp -d)"
 
+                      cp -r ${finalAttrs.passthru.duneDeps}/_build/_private/default/.pkg/. "$pkgs"
                       toolchains="${finalAttrs.passthru.duneDeps}/cache/toolchains"
 
                       # Assemble the envvars so the OCaml compilers (ocamlfind) can
