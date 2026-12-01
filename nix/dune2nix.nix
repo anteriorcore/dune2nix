@@ -606,9 +606,13 @@
                 ${
                   if finalAttrs.duneSeparateDeps then
                     ''
-                      pkgs="${finalAttrs.passthru.duneDeps}/_build/_private/default/.pkg"
+                      pkgsdir=$(mktemp -d)
 
-                      toolchains="${finalAttrs.passthru.duneDeps}/cache/toolchains"
+                      cp -r ${finalAttrs.passthru.duneDeps}/. "$pkgsdir"
+
+                      pkgs="$pkgsdir/_build/_private/default/.pkg"
+
+                      toolchains="$pkgsdir/cache/toolchains"
 
                       # Assemble the envvars so the OCaml compilers (ocamlfind) can
                       # find them.
