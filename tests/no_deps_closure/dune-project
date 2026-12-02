@@ -1,0 +1,9 @@
+(lang dune 3.21)
+
+(name no_deps_closure)
+
+(generate_opam_files false)
+
+(package
+ (name no_deps_closure)
+ (depends (ocaml (= 5.5.0))))
