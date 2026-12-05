@@ -8,6 +8,10 @@
       inherit (final.stdenv.hostPlatform) system;
 
       dune = inputs.dune.packages.${system}.dune.overrideAttrs (old: {
+        # Since https://github.com/ocaml/dune/pull/14074 eval of dune is
+        # extremely slow (~1 order of magnitude by now), and escapes the cache.
+        # We don’t need their source filter here, just build from the full repo.
+        src = inputs.dune.outPath;
         patches = (old.patches or [ ]) ++ [ ../dune-checksum-sha256.patch ];
       });
 
