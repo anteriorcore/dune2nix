@@ -3,9 +3,7 @@
   inputs = {
     # keep-sorted start block=yes
     dune2nix = {
-      # FIXME Change to:
-      # url = "github:anteriorcore/dune2nix";"
-      url = "..";
+      url = "github:anteriorcore/dune2nix";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "systems";

@@ -66,4 +66,4 @@ jobs:
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-      - run: nix run .#demo
+      - run: nix run .#demo --override-input dune2nix "${{ github.workspace }}"
