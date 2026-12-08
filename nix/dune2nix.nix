@@ -650,13 +650,12 @@
             # collected, but they can grow quite large which can slow down
             # builds.
             duneIncludeBuildOutputs = args.duneIncludeBuildOutputs or false;
-            outputs = [
-              "out"
-            ]
-            ++ lib.optionals finalAttrs.duneIncludeBuildOutputs [
-              "build"
-              "cache"
-            ];
+            outputs =
+              (args.outputs or [ "out" ])
+              ++ lib.optionals finalAttrs.duneIncludeBuildOutputs [
+                "build"
+                "cache"
+              ];
 
             checkPhase =
               args.checkPhase or ''
