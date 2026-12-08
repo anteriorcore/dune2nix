@@ -10,6 +10,7 @@
         end-of-line = "lf";
       };
     };
+    mdsh.enable = true;
     nixfmt = {
       enable = true;
       strict = true;
