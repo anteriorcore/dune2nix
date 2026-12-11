@@ -197,7 +197,9 @@
                           fi
 
                           if [[ -d "$fileToCopy" ]]; then
-                            cp -r "$fileToCopy" $out
+                            # NB: Dune cannot handle directory symlinks in source
+                            # https://github.com/ocaml/dune/blob/6c7115e7643603ddba1834be695029141acf4038/test/blackbox-tests/test-cases/core/pkg/source-with-directory-symlink.t#L3
+                            cp -rL "$fileToCopy" $out
                           else
                             cp "$fileToCopy" $out
                           fi
