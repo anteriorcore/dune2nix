@@ -126,13 +126,7 @@
               else
                 "dune.lock";
 
-            # Ensure that only the dune lock directory gets copied to the store,
-            # to avoid leaking the application source code into duneDeps.
-            duneLock' = builtins.path {
-              name = "dune-lock";
-              path = src + "/${lockDir}";
-            };
-            duneLock = args.duneLock or duneLock';
+            duneLock = args.duneLock or (duneRoot + "/${lockDir}");
 
             # Build a dune.lock/xxxx.pkg file from the structure defined in its
             # own passthru elements.  This is primarily useful as target for
