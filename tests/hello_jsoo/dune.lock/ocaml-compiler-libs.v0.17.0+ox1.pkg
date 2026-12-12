@@ -1,0 +1,20 @@
+(version v0.17.0+ox1)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (patch version.patch)
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml dune)))
+
+(source
+ (fetch
+  (url
+   https://github.com/oxcaml/oxcaml/archive/9ef2add23e96c4bac737844a8f087c8e622ec2dc.tar.gz)
+  (checksum
+   sha256=a4c0d7cc4e1faf1ee2657754a92594bde3c791e241d5ef823420cf36d3a49d89)
+  (subpath external/ocaml-compiler-libs)))
