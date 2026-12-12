@@ -1,2 +1,2 @@
-*.pkg  linguist-generated=true
-lock.dune linguist-generated=true
+**/dune.lock/**     linguist-generated=true
+**/my_dune.lock/**  linguist-generated=true
