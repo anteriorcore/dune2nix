@@ -1,0 +1,4 @@
+(rule
+ (alias runtest)
+ (action
+  (run node %{dep:../bin/hello.bc.js})))

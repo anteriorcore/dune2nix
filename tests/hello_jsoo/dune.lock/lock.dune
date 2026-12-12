@@ -1,0 +1,33 @@
+(lang package 0.1)
+
+(dependency_hash 528ad1d834d50d9ee7cdc71f4218fcb9)
+
+(ocaml ocaml-variants)
+
+(repositories
+ (complete true)
+ (used
+  ((source
+    https://github.com/oxcaml/opam-repository#286850039010d709b86f826740ebfe67c6d7e10c))
+  ((source
+    https://github.com/oxcaml/opam-repository#b55228f98b66180813286ab3b6719436efb29529))
+  ((source
+    https://github.com/ocaml/opam-repository.git#8741c42d861c325d590cd12444fea554e253721d))))
+
+(expanded_solver_variable_bindings
+ (variable_values
+  (with-doc false)
+  (with-dev-setup false)
+  (post true)
+  (opam-version 2.2.0))
+ (unset_variables with-test sys-ocaml-libc dev build))
+
+(solved_for_platforms
+ ((arch x86_64)
+  (os linux))
+ ((arch arm64)
+  (os linux))
+ ((arch x86_64)
+  (os macos))
+ ((arch arm64)
+  (os macos)))

@@ -261,14 +261,19 @@
                           else
                             throw "Unknown protocol: ${protocol}";
                       in
-                      {
-                        inherit copy;
-                      }
+                      { inherit copy; } // lib.optionalAttrs (node ? subpath) { inherit (node) subpath; }
                     else
                       a;
 
                   locationToAlist =
-                    a: sexp.toAlist (builtins.mapAttrs (_: v: if builtins.isList v then v else [ v ]) a);
+                    a:
+                    let
+                      a' =
+                        # ((copy foo) (subpath bar)) -> (copy (foo/bar))
+                        # NB: "copy" does not take subpath
+                        if a ? subpath && a ? copy then { copy = "${a.copy}/${a.subpath}"; } else a;
+                    in
+                    sexp.toAlist (builtins.mapAttrs (_: v: if builtins.isList v then v else [ v ]) a');
 
                   # like mapAttrs but takes an attrset of functions, and applies each
                   # value from the input attrset to the function of the same name in
