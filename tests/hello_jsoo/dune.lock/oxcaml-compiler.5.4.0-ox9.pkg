@@ -1,0 +1,156 @@
+(version 5.4.0-ox9)
+
+(install
+ (all_platforms
+  (run sh -exc "PATH=%{build}/init_deps/bin/:$PATH make install")))
+
+(build
+ (choice
+  ((((arch x86_64)
+     (os linux))
+    ((arch arm64)
+     (os linux)))
+   ((action
+     (progn
+      (run
+       sh
+       -c
+       "echo '(dirs (:standard \\ init_deps dune-3.23.1 menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa ocaml-5.4.0))' >> dune")
+      (run tar -xf init-compiler.tar.gz)
+      (run tar -xf init-dune.tbz)
+      (run tar -xf init-menhir.tar.gz)
+      (run
+       sh
+       -exc
+       "cd ocaml-5.4.0 && ./configure --prefix %{build}/init_deps --disable-ocamldoc")
+      (run sh -exc "make -C ocaml-5.4.0 -j%{jobs}")
+      (run sh -exc "make -C ocaml-5.4.0 install")
+      (run
+       sh
+       -exc
+       "cd dune-3.23.1; PATH=%{build}/init_deps/bin/:$PATH ocaml boot/bootstrap.ml -j %{jobs}")
+      (run
+       sh
+       -exc
+       "cd dune-3.23.1; PATH=%{build}/init_deps/bin/:$PATH ./_boot/dune.exe build dune.install --release --profile dune-bootstrap -j %{jobs}")
+      (run
+       sh
+       -exc
+       "cd dune-3.23.1; PATH=%{build}/init_deps/bin/:$PATH ./_boot/dune.exe install --root %{build}/dune-3.23.1 --prefix %{build}/init_deps/ dune")
+      (run
+       sh
+       -exc
+       "cd menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa; PATH=%{build}/init_deps/bin/:$PATH %{build}/init_deps/bin/dune build --profile release --root %{build}/menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa @install -j %{jobs}")
+      (run
+       sh
+       -exc
+       "cd menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa; PATH=%{build}/init_deps/bin/:$PATH %{build}/init_deps/bin/dune install --prefix %{build}/init_deps/ -p menhirLib,menhir -j %{jobs}")
+      (run sh -exc "autoconf || autoconf27")
+      (run
+       sh
+       -exc
+       "PATH=%{build}/init_deps/bin/:$PATH ./configure --enable-middle-end=flambda2 --enable-runtime5 --enable-stack-checks --enable-poll-insertion --enable-multidomain --disable-warn-error '--prefix=%{prefix}' '--with-dune=%{build}/init_deps/bin/dune'")
+      (run sh -exc "PATH=%{build}/init_deps/bin/:$PATH make -j%{jobs}")
+      (run
+       sh
+       ./write-config.sh
+       %{pkg-self:name}
+       -v
+       release:string
+       5.4.0-ox9
+       -v
+       commit:string
+       c4aac9393f6763c9697206a972e112eb89bcc244)))))
+  ((((arch x86_64)
+     (os macos))
+    ((arch arm64)
+     (os macos)))
+   ((action
+     (progn
+      (run
+       sh
+       -c
+       "echo '(dirs (:standard \\ init_deps dune-3.23.1 menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa ocaml-5.4.0))' >> dune")
+      (run tar -xf init-compiler.tar.gz)
+      (run tar -xf init-dune.tbz)
+      (run tar -xf init-menhir.tar.gz)
+      (run
+       sh
+       -exc
+       "cd ocaml-5.4.0 && ./configure --prefix %{build}/init_deps --disable-ocamldoc CC=cc ASPP='cc -c'")
+      (run sh -exc "make -C ocaml-5.4.0 -j%{jobs}")
+      (run sh -exc "make -C ocaml-5.4.0 install")
+      (run
+       sh
+       -exc
+       "cd dune-3.23.1; PATH=%{build}/init_deps/bin/:$PATH ocaml boot/bootstrap.ml -j %{jobs}")
+      (run
+       sh
+       -exc
+       "cd dune-3.23.1; PATH=%{build}/init_deps/bin/:$PATH ./_boot/dune.exe build dune.install --release --profile dune-bootstrap -j %{jobs}")
+      (run
+       sh
+       -exc
+       "cd dune-3.23.1; PATH=%{build}/init_deps/bin/:$PATH ./_boot/dune.exe install --root %{build}/dune-3.23.1 --prefix %{build}/init_deps/ dune")
+      (run
+       sh
+       -exc
+       "cd menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa; PATH=%{build}/init_deps/bin/:$PATH %{build}/init_deps/bin/dune build --profile release --root %{build}/menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa @install -j %{jobs}")
+      (run
+       sh
+       -exc
+       "cd menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa; PATH=%{build}/init_deps/bin/:$PATH %{build}/init_deps/bin/dune install --prefix %{build}/init_deps/ -p menhirLib,menhir -j %{jobs}")
+      (run sh -exc "autoconf || autoconf27")
+      (run
+       sh
+       -exc
+       "PATH=%{build}/init_deps/bin/:$PATH ./configure --enable-middle-end=flambda2 --enable-runtime5 --enable-stack-checks --enable-poll-insertion --enable-multidomain --disable-warn-error '--prefix=%{prefix}' '--with-dune=%{build}/init_deps/bin/dune'")
+      (run sh -exc "PATH=%{build}/init_deps/bin/:$PATH make -j%{jobs}")
+      (run
+       sh
+       ./write-config.sh
+       %{pkg-self:name}
+       -v
+       release:string
+       5.4.0-ox9
+       -v
+       commit:string
+       c4aac9393f6763c9697206a972e112eb89bcc244)))))))
+
+(depends
+ (all_platforms
+  (conf-autoconf conf-which conf-rsync)))
+
+(source
+ (fetch
+  (url https://github.com/oxcaml/oxcaml/archive/refs/tags/5.4.0-ox9.tar.gz)
+  (checksum
+   sha256=051aebee65ee2182aaec8b1911a5d6485df0688a8e982ecd6e87280c2092ad3c)))
+
+(exported_env
+ (= CAML_LD_LIBRARY_PATH "\%{lib}%/stublibs"))
+
+(extra_sources
+ (init-compiler.tar.gz
+  (fetch
+   (url https://github.com/ocaml/ocaml/archive/5.4.0.tar.gz)
+   (checksum
+    sha256=4ab55ac30d247e20f35df20a9f7596e5eb5f92fbbd0f8e3e54838bbc3edf931e)))
+ (init-dune.tbz
+  (fetch
+   (url
+    https://github.com/ocaml/dune/releases/download/3.23.1/dune-3.23.1.tbz)
+   (checksum
+    sha256=93b4e7157f6ba8feb61cfc5f86008efd2c59037ba78a017d92b4abf30632348f)))
+ (init-menhir.tar.gz
+  (fetch
+   (url
+    https://gitlab.inria.fr/fpottier/menhir/-/archive/20231231/archive.tar.gz)
+   (checksum
+    sha512=620ff3443143535e03ac98c5e8ee2ddf9ba48f8cfe441302118def1da3e03ffac7f48d4d4cb129766b625ecad0fb341da1baa0169dee8b6d07a5b0bbb735cf2f)))
+ (write-config.sh
+  (fetch
+   (url
+    https://raw.githubusercontent.com/dra27/mingw-w64-shims/refs/tags/1.0.1/write-config.sh)
+   (checksum
+    sha512=00c4e7c605e46c8fb4d24c40da0a9317e31e3ec723a7aac59546b1cfb180024cc76dbd27c2aca8d223047ad4b0a4bcd047443fc64a6e218a21931aaa672c3e71))))
