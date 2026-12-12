@@ -126,7 +126,7 @@
               else
                 "dune.lock";
 
-            duneLock = args.duneLock or (src + "/${lockDir}");
+            duneLock = args.duneLock or (duneRoot + "/${lockDir}");
 
             # Build a dune.lock/xxxx.pkg file from the structure defined in its
             # own passthru elements.  This is primarily useful as target for
