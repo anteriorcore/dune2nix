@@ -357,7 +357,12 @@
             patchedLock = linkFarm lockDir lockFiles;
 
             # Flags used for `dune build` and `runtest`.
-            jobsFlag = "-j ${toString jobs}";
+            #
+            # Explicitly disable package-management in separate dependency deriv
+            # mode to prevent Dune from getting confused by `pkg` stanza in
+            # dune-workspace.
+            duneFlags =
+              "-j ${toString jobs}" + lib.optionalString finalAttrs.duneSeparateDeps " --pkg disabled";
 
             # Derivation with only the dependencies built, for reuse during
             # builds of the application. Ideally we'd want to build each package
@@ -404,7 +409,7 @@
 
                 buildPhase = ''
                   export DUNE_CACHE_ROOT="$out/cache"
-                  dune build $duneBuildFlags ${jobsFlag} $target
+                  dune build $duneBuildFlags -j ${toString jobs} $target
                 '';
 
                 buildInputs = lib.unique (
@@ -605,44 +610,37 @@
               args.buildPhase or ''
                 runHook preBuild
 
-                ${
-                  if finalAttrs.duneSeparateDeps then
-                    # Copy over to a tempdir to avoid accidentally linking
-                    # duneDeps in the final closure.  It’s hard to reproduce,
-                    # and we’re not even sure why it happens at all, but “this
-                    # fixes it” :s
-                    ''
-                      pkgs="$(mktemp -d)"
+                ${lib.optionalString finalAttrs.duneSeparateDeps
+                  # Copy over to a tempdir to avoid accidentally linking
+                  # duneDeps in the final closure.  It’s hard to reproduce,
+                  # and we’re not even sure why it happens at all, but “this
+                  # fixes it” :s
+                  ''
+                    pkgs="$(mktemp -d)"
 
-                      cp -r ${finalAttrs.passthru.duneDeps}/_build/_private/default/.pkg/. "$pkgs"
-                      toolchains="${finalAttrs.passthru.duneDeps}/cache/toolchains"
+                    cp -r ${finalAttrs.passthru.duneDeps}/_build/_private/default/.pkg/. "$pkgs"
+                    toolchains="${finalAttrs.passthru.duneDeps}/cache/toolchains"
 
-                      # Assemble the envvars so the OCaml compilers (ocamlfind) can
-                      # find them.
+                    # Assemble the envvars so the OCaml compilers (ocamlfind) can
+                    # find them.
 
-                      for lib in "$pkgs"/*/target/lib "$toolchains"/*/target/lib "$toolchains"/*/target/lib/ocaml; do
-                        addToSearchPath OCAMLPATH "$lib"
-                      done
+                    for lib in "$pkgs"/*/target/lib "$toolchains"/*/target/lib "$toolchains"/*/target/lib/ocaml; do
+                      addToSearchPath OCAMLPATH "$lib"
+                    done
 
-                      for stub in "$pkgs"/*/target/lib/stublibs "$toolchains"/*/target/lib/stublibs; do
-                        addToSearchPath CAML_LD_LIBRARY_PATH "$stub"
-                      done
+                    for stub in "$pkgs"/*/target/lib/stublibs "$toolchains"/*/target/lib/stublibs; do
+                      addToSearchPath CAML_LD_LIBRARY_PATH "$stub"
+                    done
 
-                      for bin in "$pkgs"/*/target/bin "$toolchains"/*/target/bin; do
-                        addToSearchPath PATH "$bin"
-                      done
+                    for bin in "$pkgs"/*/target/bin "$toolchains"/*/target/bin; do
+                      addToSearchPath PATH "$bin"
+                    done
 
-                      export OCAMLPATH CAML_LD_LIBRARY_PATH
-
-                      # Explicitly disable package-management to prevent Dune
-                      # from getting confused by `pkg` stanza in dune-workspace.
-                      dune build $duneBuildFlags $target ${jobsFlag} --pkg disabled
-                    ''
-                  else
-                    ''
-                      dune build $duneBuildFlags $target ${jobsFlag}
-                    ''
+                    export OCAMLPATH CAML_LD_LIBRARY_PATH
+                  ''
                 }
+
+                dune build $duneBuildFlags $target ${duneFlags}
 
                 runHook postBuild
               '';
@@ -663,7 +661,7 @@
               args.checkPhase or ''
                 runHook preCheck
 
-                dune runtest $duneBuildFlags $target ${jobsFlag}
+                dune runtest $duneBuildFlags $target ${duneFlags}
 
                 runHook postCheck
               '';
