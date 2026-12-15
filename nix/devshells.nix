@@ -1,26 +1,27 @@
-{ ... }: {
+{
   perSystem = { pkgs, ... }: {
     devshells.default = {
       name = "dune2nix";
+      motd = ''
+        Welcome to the dune2nix devshell!
+
+        This provides all the system dependencies ("depexts" in opam terms)
+        needed to build the tests.
+      '';
       packages = with pkgs; [
         dune
 
         # LSPs
         nixd
-        ocamlPackages.ocaml-lsp
 
-        # Opam uses homebrew / macport to install system deps, but I have
-        # neither, nor do I want to install them. I still don't if this is the
-        # right way, but the packages below are the result of my (and
-        # community's) try-and-error.
+        # Depexts
 
-        # Required for building ocaml-base-compiler (on my darwin laptop - if
-        # you have xcode-select installed, you shouldn't need them).
+        # For ocaml-base-compiler
         clang
         libllvm
         gnumake
 
-        # Required for building janestreet/gel.
+        # For janestreet/gel.
         # https://discuss.ocaml.org/t/issue-with-gel-prevents-install-of-jane-street-core-under-5-3-0/16909/5
         gnupatch
       ];
