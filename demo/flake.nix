@@ -1,0 +1,53 @@
+{
+  inputs = {
+    dune2nix = {
+      url = "github:anteriorcore/dune2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+  };
+  outputs =
+    inputs:
+    let
+      eachSystem = inputs.nixpkgs.lib.genAttrs [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+    in
+    {
+      legacyPackages = eachSystem (
+        system:
+        let
+          pkgs = import inputs.nixpkgs {
+            inherit system;
+            overlays = [
+              # Dune package management is under active development, and we
+              # often submit patches upstream. This overlay provides a Dune with
+              # critical patches backported. dune2nix works without it, but we
+              # highly recommend applying it.
+              inputs.dune2nix.overlays.dune
+            ];
+          };
+          dune2nix = pkgs.callPackage inputs.dune2nix.lib.dune2nix {
+            overrides = _final: _prev: {
+              # You may apply your overlays to the dune2nix scope here
+            };
+          };
+        in
+        {
+          demo = dune2nix.mkDuneProject {
+            src = ./.;
+
+            doInstallCheck = true;
+            installCheckPhase = ''
+              $out/bin/demo | grep -q "🐫"
+            '';
+
+            duneSeparateDeps = true;
+            duneTreeshakeDeps = true;
+          };
+        }
+      );
+    };
+}
