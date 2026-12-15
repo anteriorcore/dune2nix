@@ -1,28 +1,24 @@
 # Kitchen sink for project internal stuffs
 
-{ inputs, self, ... }: {
+{ self, ... }: {
   perSystem =
     {
-      system,
       config,
       pkgs,
       lib,
       inputs',
+      self',
       ...
     }:
     let
-      dune2nix = pkgs.callPackage self.lib.dune2nix { };
+      inherit (self'.packages) dune;
+      dune2nix = pkgs.callPackage self.lib.dune2nix { inherit dune; };
     in
     {
-      _module.args.pkgs = import inputs.nixpkgs {
-        inherit system;
-        overlays = [ self.overlays.dune ];
-      };
-
       packages = { inherit (inputs'.tools.packages) nix-flake-check-changed nix-grep-to-build; };
 
       legacyPackages.tests = lib.packagesFromDirectoryRecursive {
-        callPackage = lib.callPackageWith (pkgs // { inherit dune2nix; });
+        callPackage = lib.callPackageWith (pkgs // { inherit dune dune2nix; });
         directory = ../tests;
       };
 
