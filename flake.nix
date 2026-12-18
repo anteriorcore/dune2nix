@@ -51,7 +51,7 @@
         ./nix/dune2nix.nix
         ./nix/lib.nix
         ./nix/misc.nix
-        ./nix/overlays.nix
+        ./nix/packages.nix
         ./nix/sexp.nix
         ./nix/treefmt.nix
         inputs.devshell.flakeModule

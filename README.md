@@ -37,19 +37,11 @@ Here is a minimal [Nix flake](https://wiki.nixos.org/wiki/Flakes) that uses
       packages = eachSystem (
         system:
         let
-          pkgs = import inputs.nixpkgs {
-            inherit system;
-            overlays = [
-              # Dune package management is under active development, and we
-              # often submit patches upstream. This overlay provides a Dune with
-              # critical patches backported. dune2nix works without it, but we
-              # highly recommend applying it.
-              inputs.dune2nix.overlays.dune
-            ];
-          };
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+
           dune2nix = pkgs.callPackage inputs.dune2nix.lib.dune2nix {
             overrides = _final: _prev: {
-              # You may apply your overlays to the dune2nix scope here
+              # Optionally, override packages in the dune2nix scope here.
             };
           };
         in
@@ -64,6 +56,23 @@ Here is a minimal [Nix flake](https://wiki.nixos.org/wiki/Flakes) that uses
 
             duneSeparateDeps = true;
             duneTreeshakeDeps = true;
+          };
+        }
+      );
+
+      devShells = eachSystem (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              # Dune with upstream fixes backported that haven't made it into a
+              # release yet. By default dune2nix uses this for build, so make sure
+              # to use this for local development, too.
+              inputs.dune2nix.packages.${system}.dune
+            ];
           };
         }
       );
