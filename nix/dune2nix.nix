@@ -3,7 +3,6 @@
     {
       lib,
       newScope,
-      dune,
       fetchurl,
       linkFarm,
       stdenv,
@@ -30,6 +29,10 @@
       # Like lib.attrsets.getAttrs but skip missing names
       getAttrsSafe = names: a: lib.getAttrs (builtins.filter (n: builtins.hasAttr n a) names) a;
       inherit (self.lib) sexp;
+    in
+    (lib.makeScope newScope (final: {
+      # Use patched dune for build by default.
+      inherit (self.packages.${stdenv.buildPlatform.system}) dune;
 
       # Creates a non-executable derivation that builds all projects in a
       # workspace. Think of this as running `dune build` in the workspace root.
@@ -507,7 +510,7 @@
             buildInputs = args.buildInputs or [ ] ++ lib.optionals (!finalAttrs.duneSeparateDeps) [ zstd ];
 
             nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [
-              dune
+              final.dune
               # Dune wants to write in ~/.cache
               writableTmpDirAsHomeHook
             ];
@@ -716,7 +719,7 @@
       # workspace,  so this is a thin wrapper around mkDuneWorkspace that
       # parses the `dune-project` file.
       mkDuneProject = lib.extendMkDerivation {
-        constructDrv = mkDuneWorkspace;
+        constructDrv = final.mkDuneWorkspace;
         extendDrvArgs =
           finalAttrs:
           {
@@ -752,10 +755,6 @@
           };
         excludeDrvArgNames = [ "duneProject" ];
       };
-
-      scope = lib.makeScope newScope (_: {
-        inherit mkDuneProject mkDuneWorkspace;
-      });
-    in
-    scope.overrideScope overrides;
+    })).overrideScope
+      overrides;
 }

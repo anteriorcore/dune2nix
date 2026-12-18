@@ -22,10 +22,6 @@
           pkgs = inputs.nixpkgs.legacyPackages.${system};
 
           dune2nix = pkgs.callPackage inputs.dune2nix.lib.dune2nix {
-            # This package provides Dune with upstream fixes backported that
-            # haven't made it into a release yet. dune2nix is tested against
-            # this version, so we highly recommend using it.
-            inherit (inputs.dune2nix.packages.${system}) dune;
             overrides = _final: _prev: {
               # Optionally, override packages in the dune2nix scope here.
             };
@@ -42,6 +38,23 @@
 
             duneSeparateDeps = true;
             duneTreeshakeDeps = true;
+          };
+        }
+      );
+
+      devShells = eachSystem (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              # Dune with upstream fixes backported that haven't made it into a
+              # release yet. By default dune2nix uses this for build, so make sure
+              # to use this for local development, too.
+              inputs.dune2nix.packages.${system}.dune
+            ];
           };
         }
       );

@@ -12,7 +12,7 @@
     }:
     let
       inherit (self'.packages) dune;
-      dune2nix = pkgs.callPackage self.lib.dune2nix { inherit dune; };
+      dune2nix = pkgs.callPackage self.lib.dune2nix { };
     in
     {
       packages = { inherit (inputs'.tools.packages) nix-flake-check-changed nix-grep-to-build; };
