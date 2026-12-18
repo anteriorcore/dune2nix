@@ -1,0 +1,43 @@
+(version 1)
+
+(build
+ (all_platforms ((action (run rsync --version)))))
+
+(depexts
+ ((rsync)
+  (or_absorb_undefined_var
+   (= %{os_family} debian)
+   (= %{os_family} ubuntu)))
+ ((rsync)
+  (= %{os_family} fedora))
+ ((rsync)
+  (or_absorb_undefined_var
+   (= %{os_distribution} centos)
+   (= %{os_distribution} rhel)
+   (= %{os_distribution} ol)))
+ ((rsync)
+  (or_absorb_undefined_var
+   (= %{os_family} suse)
+   (= %{os_family} opensuse)))
+ ((rsync)
+  (= %{os_distribution} mageia))
+ ((rsync)
+  (= %{os_family} altlinux))
+ ((rsync)
+  (= %{os_distribution} alpine))
+ ((rsync)
+  (= %{os_family} arch))
+ ((net-misc/rsync)
+  (= %{os_distribution} gentoo))
+ ((rsync)
+  (= %{os_distribution} nixos))
+ ((rsync)
+  (= %{os} freebsd))
+ ((system:rsync)
+  (and_absorb_undefined_var
+   (= %{os} win32)
+   (= %{os_distribution} cygwinports)))
+ ((rsync)
+  (or_absorb_undefined_var
+   (= %{os_distribution} cygwin)
+   (= %{os_distribution} msys2))))
