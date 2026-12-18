@@ -8,10 +8,24 @@ codegen, no
 [Import From Derivation (IFD)](https://nix.dev/manual/nix/2.26/language/import-from-derivation),
 no hardcoded hash.
 
-## Usage
+## Quickstart
 
-Here is a minimal [Nix flake](https://wiki.nixos.org/wiki/Flakes) that uses
-`dune2nix` to build a Dune project. The full project is in [`./demo`](./demo).
+Have Nix installed, with [flakes](https://wiki.nixos.org/wiki/Flakes) enabled?
+
+```
+$ mkdir my-project
+
+$ cd my-project
+
+$ nix flake -t github:anteriorcore/dune2nix
+```
+
+And follow the instructions as printed.
+
+## Code
+
+The flake template copies the demo project to a fresh directory for you. The
+full project is in [`./demo`](./demo).
 
 <!-- `$ cat demo/flake.nix` as nix -->
 
