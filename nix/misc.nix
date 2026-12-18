@@ -11,7 +11,7 @@
 
         $ nix flake check -L
 
-        $ nix develop .#default.duneDeps
+        $ nix develop
 
         $ dune build
 

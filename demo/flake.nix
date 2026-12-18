@@ -7,7 +7,7 @@
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
   };
   outputs =
-    inputs:
+    { self, ... }@inputs:
     let
       eachSystem = inputs.nixpkgs.lib.genAttrs [
         "aarch64-darwin"
@@ -49,5 +49,13 @@
           };
         }
       );
+      devShells = eachSystem (system: {
+        # For a normal nix derivation, you’d want to just put the final
+        # derivation (‘packages.xxx.default’) here, but with dune2nix that ends
+        # up building all dependencies just to enter your devshell.  Usually,
+        # that’s not what you want; instead you want the tools to build those
+        # dependencies yourself.  This is how you do that:
+        default = self.packages.${system}.default.duneDeps;
+      });
     };
 }
