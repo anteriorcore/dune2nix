@@ -1,6 +1,23 @@
 # Kitchen sink for project internal stuffs
 
 { inputs, self, ... }: {
+  flake.templates.default = {
+    path = ../demo;
+    description = "A relatively fat dune2nix demo for most needs";
+    welcomeText = ''
+      Some things for you to try:
+
+        $ nix build -L
+
+        $ nix flake check -L
+
+        $ nix develop .#default.duneDeps
+
+        $ dune build
+
+        $ dune runtest
+    '';
+  };
   perSystem =
     {
       system,
