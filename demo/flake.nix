@@ -16,7 +16,7 @@
       ];
     in
     {
-      legacyPackages = eachSystem (
+      packages = eachSystem (
         system:
         let
           pkgs = import inputs.nixpkgs {
@@ -36,7 +36,7 @@
           };
         in
         {
-          demo = dune2nix.mkDuneProject {
+          default = dune2nix.mkDuneProject {
             src = ./.;
 
             doInstallCheck = true;

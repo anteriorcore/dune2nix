@@ -34,7 +34,7 @@ Here is a minimal [Nix flake](https://wiki.nixos.org/wiki/Flakes) that uses
       ];
     in
     {
-      legacyPackages = eachSystem (
+      packages = eachSystem (
         system:
         let
           pkgs = import inputs.nixpkgs {
@@ -54,7 +54,7 @@ Here is a minimal [Nix flake](https://wiki.nixos.org/wiki/Flakes) that uses
           };
         in
         {
-          demo = dune2nix.mkDuneProject {
+          default = dune2nix.mkDuneProject {
             src = ./.;
 
             doInstallCheck = true;
