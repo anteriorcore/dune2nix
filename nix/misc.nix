@@ -24,7 +24,6 @@
       config,
       pkgs,
       lib,
-      inputs',
       ...
     }:
     let
@@ -35,8 +34,6 @@
         inherit system;
         overlays = [ self.overlays.dune ];
       };
-
-      packages = { inherit (inputs'.tools.packages) nix-flake-check-changed nix-grep-to-build; };
 
       legacyPackages.tests = lib.packagesFromDirectoryRecursive {
         callPackage = lib.callPackageWith (pkgs // { inherit dune2nix; });
@@ -70,6 +67,7 @@
         in
         builds
         // {
+          devshell-default = config.devShells.default;
           unit-tests = pkgs.runCommand "unit-tests" { failed = failures != [ ]; } ''
             if [[ -n "$failed" ]]; then
               >&2 echo "${lib.generators.toPretty { } failures}"

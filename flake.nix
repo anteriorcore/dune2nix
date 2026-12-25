@@ -20,13 +20,6 @@
     };
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     systems.url = "github:nix-systems/default";
-    tools = {
-      url = "github:anteriorcore/tools";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.systems.follows = "systems";
-    };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -55,7 +48,6 @@
         ./nix/sexp.nix
         ./nix/treefmt.nix
         inputs.devshell.flakeModule
-        inputs.tools.flakeModules.checkBuildAll
         inputs.treefmt-nix.flakeModule
         # keep-sorted end
       ];
