@@ -35,7 +35,7 @@ jobs:
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-      - run: nix run .#nix-flake-check-changed
+      - run: nix flake check --print-build-logs --keep-going
 
   nix-flake-health:
     runs-on: ubuntu-latest
