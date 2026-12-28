@@ -1,0 +1,9 @@
+(lang dune 3.21)
+
+(name profile_release)
+
+(generate_opam_files false)
+
+(package
+ (name profile_release)
+ (depends (ocaml (>= 5.5.0))))

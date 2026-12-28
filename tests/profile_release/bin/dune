@@ -1,0 +1,9 @@
+(rule
+ (target build_info.ml)
+ (action
+  (with-stdout-to %{target}
+   (echo "let profile = \"%{profile}\""))))
+
+(executable
+ (public_name profile-release)
+ (name main))
