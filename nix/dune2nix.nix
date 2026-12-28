@@ -591,7 +591,7 @@
             # https://github.com/ocaml/dune/blob/33b6ab730ce2bf0a78aaac116d7e95db6c71c45c/bin/runtest.ml#L29
             target = args.target or "_build/${finalAttrs.context}";
 
-            duneBuildFlags = [
+            duneDefaultBuildFlags = [
               "--error-reporting=twice"
               "--always-show-command-line"
               "--action-stdout-on-success=print"
@@ -605,6 +605,7 @@
               # let’s enable it, to be safe.
               "--wait-for-filesystem-clock"
             ];
+            duneBuildFlags = args.duneBuildFlags or finalAttrs.duneDefaultBuildFlags;
 
             buildPhase =
               args.buildPhase or ''
