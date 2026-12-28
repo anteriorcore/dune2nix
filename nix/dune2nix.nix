@@ -379,7 +379,7 @@
             # certain rachitectures.  This is simpler and works just as well.
             duneDeps = stdenv.mkDerivation (
               {
-                name = "${finalAttrs.name}-deps";
+                name = "dune-deps";
 
                 patchPhase = ''
                   runHook prePatch
