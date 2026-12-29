@@ -1,6 +1,6 @@
 # Kitchen sink for project internal stuffs
 
-{ inputs, self, ... }: {
+{ self, ... }: {
   flake.templates.default = {
     path = ../demo;
     description = "A relatively fat dune2nix demo for most needs";
@@ -20,7 +20,6 @@
   };
   perSystem =
     {
-      system,
       config,
       pkgs,
       lib,
@@ -31,15 +30,16 @@
       dune2nix = pkgs.callPackage self.lib.dune2nix { };
     in
     {
-      _module.args.pkgs = import inputs.nixpkgs {
-        inherit system;
-        overlays = [ self.overlays.dune ];
-      };
-
       packages = { inherit (inputs'.tools.packages) nix-flake-check-changed nix-grep-to-build; };
 
       legacyPackages.tests = lib.packagesFromDirectoryRecursive {
-        callPackage = lib.callPackageWith (pkgs // { inherit dune2nix; });
+        callPackage = lib.callPackageWith (
+          pkgs
+          // {
+            inherit (dune2nix) dune;
+            inherit dune2nix;
+          }
+        );
         directory = ../tests;
       };
 

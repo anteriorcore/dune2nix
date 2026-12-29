@@ -1,5 +1,5 @@
 {
-  perSystem = { pkgs, ... }: {
+  perSystem = { pkgs, self', ... }: {
     devshells.default = {
       name = "dune2nix";
       motd = ''
@@ -9,7 +9,7 @@
         needed to build the tests.
       '';
       packages = with pkgs; [
-        dune
+        self'.packages.dune
 
         # LSPs
         nixd
