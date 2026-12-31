@@ -1,0 +1,17 @@
+(version 6.4.1+ox)
+
+(build
+ (all_platforms
+  ((action (run dune build -p %{pkg-self:name} -j %{jobs} @install)))))
+
+(depends
+ (all_platforms
+  (dune ocaml)))
+
+(source
+ (fetch
+  (url
+   https://github.com/oxcaml/oxcaml/archive/a66ab3de9bd2d7a79db19fc8f680857f9458c424.tar.gz)
+  (checksum
+   sha256=8327e654c2b58f9b8d957d1276d05b58347110c460487143d5bf50934bafa5ba)
+  (subpath external/js_of_ocaml)))

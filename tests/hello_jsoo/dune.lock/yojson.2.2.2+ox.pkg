@@ -1,0 +1,20 @@
+(version 2.2.2+ox)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (patch oxcaml-yojson.patch)
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs} @install))))))
+
+(depends
+ (all_platforms
+  (dune ocaml seq)))
+
+(source
+ (fetch
+  (url
+   https://github.com/ocaml-community/yojson/releases/download/2.2.2/yojson-2.2.2.tbz)
+  (checksum
+   sha512=ac52eae3ca1d3129a7885ca638e6ae5bcfc387598a82cc30d3e4988fd154f1756719c399f96e950d898c79a6dbd4ccc44b6f468bcafbd620e6945a0415b41e0c)))

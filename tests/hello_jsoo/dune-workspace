@@ -1,0 +1,16 @@
+(lang dune 3.21)
+
+(pkg enabled)
+
+;; NOMERGE
+(repository
+ (name no-unset-dune)
+ (url git+https://github.com/oxcaml/opam-repository#286850039010d709b86f826740ebfe67c6d7e10c))
+
+(repository
+ (name oxcaml)
+ (url
+  git+https://github.com/oxcaml/opam-repository#b55228f98b66180813286ab3b6719436efb29529))
+
+(lock_dir
+ (repositories no-unset-dune oxcaml upstream))

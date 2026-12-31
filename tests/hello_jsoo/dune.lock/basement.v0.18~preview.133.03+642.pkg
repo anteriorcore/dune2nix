@@ -1,0 +1,19 @@
+(version v0.18~preview.133.03+642)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (patch fix-macos-include-order.patch)
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml dune)))
+
+(source
+ (fetch
+  (url
+   https://github.com/janestreet/basement/archive/16634379405defb741e903cb5011c76eb885bcb1.tar.gz)
+  (checksum
+   sha256=a0ebf647cf3331acfc746d2d659f29a5f623970de3b9fc59d38d92c0aadd79e8)))

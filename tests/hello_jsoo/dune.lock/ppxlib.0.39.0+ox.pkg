@@ -1,0 +1,93 @@
+(version 0.39.0+ox)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (patch dune.patch)
+     (patch location_check.ml.patch)
+     (patch ppxlib+ast+ast.ml.patch)
+     (patch ppxlib+ast+ast_helper_lite.ml.patch)
+     (patch ppxlib+ast+ast_helper_lite.mli.patch)
+     (patch ppxlib+ast+location_error.ml.patch)
+     (patch ppxlib+ast+location_error.mli.patch)
+     (patch ppxlib+ast+supported_version+supported_version.ml.patch)
+     (patch ppxlib+ast+versions.ml.patch)
+     (patch ppxlib+ast+versions.mli.patch)
+     (patch ppxlib+astlib+ast_414.ml.patch)
+     (patch ppxlib+astlib+ast_500.ml.patch)
+     (patch ppxlib+astlib+ast_999.ml.patch)
+     (patch ppxlib+astlib+ast_metadata.mli.patch)
+     (patch ppxlib+astlib+astlib.ml.patch)
+     (patch ppxlib+astlib+cinaps+astlib_cinaps_helpers.ml.patch)
+     (patch ppxlib+astlib+config+gen.ml.patch)
+     (patch ppxlib+astlib+keyword.ml.patch)
+     (patch ppxlib+astlib+keyword.mli.patch)
+     (patch ppxlib+astlib+location.ml.patch)
+     (patch ppxlib+astlib+longident.ml.patch)
+     (patch ppxlib+astlib+longident.mli.patch)
+     (patch ppxlib+astlib+longident_504.ml.patch)
+     (patch ppxlib+astlib+longident_504.mli.patch)
+     (patch ppxlib+astlib+migrate_500_999.ml.patch)
+     (patch ppxlib+astlib+migrate_999_500.ml.patch)
+     (patch ppxlib+astlib+parse.mli.patch)
+     (patch ppxlib+astlib+pprintast.ml.patch)
+     (patch ppxlib+astlib+pprintast.mli.patch)
+     (patch ppxlib+astlib+stdlib0.ml.patch)
+     (patch ppxlib+doc+writing-ppxs.mld.patch)
+     (patch ppxlib+metaquot+ppxlib_metaquot.ml.patch)
+     (patch ppxlib+runner_as_ppx+ppxlib_runner_as_ppx.ml.patch)
+     (patch ppxlib+src+ast_builder.ml.patch)
+     (patch ppxlib+src+ast_builder.mli.patch)
+     (patch ppxlib+src+ast_builder_intf.ml.patch)
+     (patch ppxlib+src+ast_pattern.ml.patch)
+     (patch ppxlib+src+ast_pattern.mli.patch)
+     (patch ppxlib+src+ast_traverse.ml.patch)
+     (patch ppxlib+src+attribute.ml.patch)
+     (patch ppxlib+src+attribute.mli.patch)
+     (patch ppxlib+src+cinaps+ppxlib_cinaps_helpers.ml.patch)
+     (patch ppxlib+src+code_matcher.ml.patch)
+     (patch ppxlib+src+code_matcher.mli.patch)
+     (patch ppxlib+src+common.ml.patch)
+     (patch ppxlib+src+common.mli.patch)
+     (patch ppxlib+src+context_free.ml.patch)
+     (patch ppxlib+src+context_free.mli.patch)
+     (patch ppxlib+src+deriving.ml.patch)
+     (patch ppxlib+src+deriving.mli.patch)
+     (patch ppxlib+src+driver.ml.patch)
+     (patch ppxlib+src+driver.mli.patch)
+     (patch ppxlib+src+extension.ml.patch)
+     (patch ppxlib+src+gen+gen_ast_builder.ml.patch)
+     (patch ppxlib+src+gen+gen_ast_pattern.ml.patch)
+     (patch ppxlib+src+gen+import.ml.patch)
+     (patch ppxlib+src+ignore_unused_warning.ml.patch)
+     (patch ppxlib+src+location.ml.patch)
+     (patch ppxlib+src+location.mli.patch)
+     (patch ppxlib+src+longident.ml.patch)
+     (patch ppxlib+src+longident.mli.patch)
+     (patch ppxlib+src+name.ml.patch)
+     (patch ppxlib+src+ppxlib.ml.patch)
+     (patch ppxlib+src+utils.mli.patch)
+     (patch ppxlib+stdppx+stdppx.ml.patch)
+     (patch ppxlib+traverse+ppxlib_traverse.ml.patch)
+     (patch utils.ml.patch)
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs} @install))))))
+
+(depends
+ (all_platforms
+  (dune
+   ocaml
+   ocaml-compiler-libs
+   ppx_derivers
+   sexplib0
+   stdlib-shims
+   ppxlib_ast
+   ppxlib_jane)))
+
+(source
+ (fetch
+  (url
+   https://github.com/ocaml-ppx/ppxlib/archive/1f788de67fd04d7e608376ac26ee57deeeb93fdd.tar.gz)
+  (checksum
+   sha256=54afd640f863c2f39a6c844f6ceff63c8796e865da7db6d49c60019516fc00d4)))

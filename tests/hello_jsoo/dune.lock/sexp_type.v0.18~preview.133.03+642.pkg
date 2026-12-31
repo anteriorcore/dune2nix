@@ -1,0 +1,15 @@
+(version v0.18~preview.133.03+642)
+
+(build
+ (all_platforms ((action (run dune build -p %{pkg-self:name} -j %{jobs})))))
+
+(depends
+ (all_platforms
+  (ocaml basement dune)))
+
+(source
+ (fetch
+  (url
+   https://github.com/janestreet/sexp_type/archive/98c8ea4b9a7866bbd05069b020a12f273e96c915.tar.gz)
+  (checksum
+   sha256=b0d3a7773555cfaf59482ed8759c8b9a99fb3dac39022989cc076d17fc6b6618)))

@@ -1,0 +1,13 @@
+(lang dune 3.24)
+
+(name hello_jsoo)
+
+(generate_opam_files false)
+
+(package
+ (name hello_jsoo)
+ (allow_empty)
+ (depends
+  (ocaml-variants (= 5.4.0+ox))
+  (oxcaml (= latest))
+  js_of_ocaml-compiler))

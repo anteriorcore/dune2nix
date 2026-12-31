@@ -1,0 +1,25 @@
+(version latest)
+
+(install
+ (all_platforms
+  (run
+   sh
+   ./write-config.sh
+   %{pkg-self:name}
+   -v
+   release:string
+   %{pkg:oxcaml-compiler:release}
+   -v
+   commit:string
+   %{pkg:oxcaml-compiler:commit})))
+
+(depends
+ (all_platforms (oxcaml-compiler)))
+
+(extra_sources
+ (write-config.sh
+  (fetch
+   (url
+    https://raw.githubusercontent.com/dra27/mingw-w64-shims/refs/tags/1.0.1/write-config.sh)
+   (checksum
+    sha512=00c4e7c605e46c8fb4d24c40da0a9317e31e3ec723a7aac59546b1cfb180024cc76dbd27c2aca8d223047ad4b0a4bcd047443fc64a6e218a21931aaa672c3e71))))
