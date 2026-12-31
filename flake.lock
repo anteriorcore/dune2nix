@@ -40,16 +40,16 @@
     "dune": {
       "flake": false,
       "locked": {
-        "lastModified": 1794458801,
-        "narHash": "sha256-/TgwzkI59uHwPV4CE/4cwa8ARHUkD5ced6kTGXEzRaU=",
+        "lastModified": 1798735021,
+        "narHash": "sha256-yz/ujGQA8cBAk19uYX64lju2oQtYwrwVLKYcdGYa4p0=",
         "owner": "ocaml",
         "repo": "dune",
-        "rev": "b845053f93d094f89c2ca933f960d853e3588e52",
+        "rev": "cefa9a89b80463572cee60fa4a4c70a1de27bda0",
         "type": "github"
       },
       "original": {
         "owner": "ocaml",
-        "ref": "3.25.0",
+        "ref": "3.26.0",
         "repo": "dune",
         "type": "github"
       }

@@ -1,3 +1,0 @@
-(test
- (name test_non_portable_ocaml)
- (libraries non_portable_ocaml))

@@ -9,8 +9,7 @@
 
       dune = prev.dune.overrideAttrs (old: {
         src = inputs.dune.outPath;
-        version = "3.25.0";
-        patches = (old.patches or [ ]) ++ [ ../dune-treat-empty-patch-as-no-op.patch ];
+        version = "3.26.0";
       });
 
       inherit (inputs.nixpkgs.legacyPackages.${system}) ocamlformat ocamlPackages;

@@ -1,4 +1,4 @@
-(lang dune 3.24)
+(lang dune 3.26)
 
 (name hello_oxcaml)
 

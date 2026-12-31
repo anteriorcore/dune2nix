@@ -1,0 +1,19 @@
+(version 1.6.0)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs} @install))))))
+
+(depends
+ (all_platforms
+  (dune ocaml)))
+
+(source
+ (fetch
+  (url
+   https://github.com/ocaml-dune/csexp/releases/download/1.6.0/csexp-1.6.0.tbz)
+  (checksum
+   sha512=d81747ad0ac80df76ca0a45ac822f6c56424275150113c7745b9c15685ea9a00d3910ec8f473859315437886e5e1ea1ec03f583a0632ad45df6528190ad19d5e)))
