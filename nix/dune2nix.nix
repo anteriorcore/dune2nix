@@ -81,11 +81,6 @@
             # build, these cached dependencies will be made discoverable to
             # `ocamlfind` via envvars.
             #
-            # If you're using OCaml version prior to 5.5.0 (or OCaml variant
-            # that is not "relocatable"), this will rely on global toolchain
-            # cache, make sure to NOT turn it off! Refer to the docs for
-            # configuration options: https://dune.readthedocs.io/en/stable/reference/caches.html#configuration
-            #
             # Internally, during the actual build, existing lockfiles disappear
             # and Dune package management will be turned off. This may lead to
             # unexpected behavior: use with caution.
@@ -370,13 +365,7 @@
             # is the compromise we make now, though it will us pretty far. -
             # shun 2026-03
             #
-            #   - $out/_build is the _build directory
-            #
-            #   - $out/cache is the (“global”) cache
-            #
-            # We initially tried to use a separate output for the cache
-            # (‘cache’) but it caused problems with circular store references on
-            # certain rachitectures.  This is simpler and works just as well.
+            # $out/_build is the _build directory.
             duneDeps = stdenv.mkDerivation (
               {
                 name = "dune-deps";
@@ -408,7 +397,6 @@
                 target = "@pkg-install";
 
                 buildPhase = ''
-                  export DUNE_CACHE_ROOT="$out/cache"
                   dune build $duneBuildFlags -j ${toString jobs} $target
                 '';
 
@@ -430,7 +418,7 @@
                 installPhase = ''
                   runHook preInstall
 
-                  mkdir -p $out/cache
+                  mkdir -p $out
                   ${
                     if duneTreeshakeDeps then
                       ''
@@ -620,20 +608,19 @@
                     pkgs="$(mktemp -d)"
 
                     cp -r ${finalAttrs.passthru.duneDeps}/_build/_private/default/.pkg/. "$pkgs"
-                    toolchains="${finalAttrs.passthru.duneDeps}/cache/toolchains"
 
                     # Assemble the envvars so the OCaml compilers (ocamlfind) can
                     # find them.
 
-                    for lib in "$pkgs"/*/target/lib "$toolchains"/*/target/lib "$toolchains"/*/target/lib/ocaml; do
+                    for lib in "$pkgs"/*/target/lib; do
                       addToSearchPath OCAMLPATH "$lib"
                     done
 
-                    for stub in "$pkgs"/*/target/lib/stublibs "$toolchains"/*/target/lib/stublibs; do
+                    for stub in "$pkgs"/*/target/lib/stublibs; do
                       addToSearchPath CAML_LD_LIBRARY_PATH "$stub"
                     done
 
-                    for bin in "$pkgs"/*/target/bin "$toolchains"/*/target/bin; do
+                    for bin in "$pkgs"/*/target/bin; do
                       addToSearchPath PATH "$bin"
                     done
 

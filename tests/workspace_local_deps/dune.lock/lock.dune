@@ -8,17 +8,16 @@
  (complete true)
  (used
   ((source
-    https://github.com/ocaml-dune/opam-overlays.git#99fc2e18c45b4761ed5f6d282910c03c97e32bce))
+    https://github.com/ocaml-dune/opam-overlays.git#934db65b311f36309fc0a7c198abf4bc92854c4e))
   ((source
-    https://github.com/ocaml-dune/opam-repository-relocatable.git#d64df82c7e16de819a770cabf4066a06243ed80b))
-  ((source
-    https://github.com/ocaml/opam-repository.git#566df006adab884cf0a59ceb7125a8639c2c55dd))))
+    https://github.com/ocaml/opam-repository.git#1fe9e288c5c3fbd89a8905c750758d4cdda6ac06))))
 
 (expanded_solver_variable_bindings
  (variable_values
   (post true)
   (opam-version 2.2.0))
- (unset_variables sys-ocaml-libc build))
+ (unset_variables sys-ocaml-libc build)
+ (qualifiers with-test with-dev-setup))
 
 (solved_for_platforms
  ((arch x86_64)

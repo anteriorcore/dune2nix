@@ -9,7 +9,7 @@
       # Be careful when updating dune; it’s unstable, development can be
       # haphazard, and different minor versions introduce big changes.  Read the
       # release notes *carefully*.
-      url = "github:ocaml/dune/3.25.0";
+      url = "github:ocaml/dune/3.26.0";
       # Dune's flake is large and becomes a huge toll on eval. We just want to
       # build Dune, and it's not worth the cost.
       flake = false;
